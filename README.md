@@ -22,7 +22,7 @@ A Python script that runs automatically every Sunday at 9pm, pulls last week's S
 | Wednesday | Gym commute | 35 min | — | Fixed |
 | Thursday | Cycling | — | — | Not tracked — cycling doesn't count toward volume |
 | Friday | Gym commute | 35 min | — | Fixed |
-| Friday lunch | **Tempo** | 35 now, adjustable | 60 min | WFH |
+| Friday lunch | **Tempo** | adjustable | 60 min | WFH; 7:30/mile |
 | Saturday | Rest | — | — | |
 | Sunday | Long Zone 2 (solo) | adjustable | 180 min | Marathon long-run cap |
 
@@ -56,7 +56,7 @@ Zone 4-5 time is pulled directly from Strava's `/activities/{id}/zones` endpoint
 
 ## Friday lunch — tempo
 
-Warm-up and cool-down take ~25% each (capped at 15 min); the block is the rest. At 35 that's 9 / 17 / 9; at 60 it's 15 / 30 / 15. The block is run by heart rate — **167–172 bpm**, comfortably hard — not by pace.
+Warm-up and cool-down take ~25% each (capped at 15 min); the block is the rest. At 35 that's 9 / 17 / 9; at 60 it's 15 / 30 / 15. Tempo pace is **7:30/mile** (4:40/km), printed in the email beside the session time; **167–172 bpm** is the heart-rate check that it's threshold effort, not faster.
 
 ## Tuesday — Norwegian 4×4 fallback
 

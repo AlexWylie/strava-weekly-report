@@ -39,7 +39,8 @@ SCHEDULE = {
     "tue_interval": {"label": "Tuesday — football, or 4×4 if cancelled", "floor": 30, "ceiling": 60,   "fixed": False, "current": 60},
     "wed_gym":      {"label": "Wednesday — gym commute",                 "floor": 35, "ceiling": 35,   "fixed": True},
     "fri_gym":      {"label": "Friday — gym commute",                    "floor": 35, "ceiling": 35,   "fixed": True},
-    "fri_lunch":    {"label": "Friday — lunch tempo",                    "floor": 20, "ceiling": 60,   "fixed": False, "staged": True},
+    "fri_lunch":    {"label": "Friday — lunch tempo",                    "floor": 20, "ceiling": 60,   "fixed": False, "staged": True,
+                     "pace": "7:30/mile"},
     "long_run":     {"label": "Sunday — long Zone 2",                    "floor": 63, "ceiling": None, "fixed": False, "current": 89},
 }
 # staged=True → not part of the plan until admitted. The state file's "pending" list
@@ -346,13 +347,14 @@ def build_email(stats, old_targets, new_targets, direction, threshold_high,
         badge_text  = "→ Volume unchanged"
 
     # Next week targets
-    def target_row(label, mins, note="", changed=False):
+    def target_row(label, mins, note="", changed=False, pace=""):
         change_style = "color:#1D9E75;font-weight:500;" if changed else ""
         note_html = f'<br><span style="font-size:12px;color:#999;">{note}</span>' if note else ""
+        pace_html = f' <span style="color:#444;font-weight:400;">@ {pace}</span>' if pace else ""
         return f"""
         <tr>
           <td style="padding:8px 12px;font-size:14px;">{label}{note_html}</td>
-          <td style="padding:8px 12px;text-align:right;font-size:14px;{change_style}">{fmt(mins)}</td>
+          <td style="padding:8px 12px;text-align:right;font-size:14px;white-space:nowrap;{change_style}">{fmt(mins)}{pace_html}</td>
         </tr>"""
 
     def changed(key):
@@ -367,7 +369,7 @@ def build_email(stats, old_targets, new_targets, direction, threshold_high,
             note = f"ceiling {fmt(lr_ceiling)}"
         if key == admitted:
             note = "new this week" + (f" · {note}" if note else "")
-        target_rows += target_row(s["label"], new_targets[key], note, key == admitted or changed(key))
+        target_rows += target_row(s["label"], new_targets[key], note, key == admitted or changed(key), s.get("pace", ""))
 
 
 
